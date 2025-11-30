@@ -1,0 +1,74 @@
+services:
+  nextmedis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: always
+    networks:
+      - nextmedis
+    depends_on: 
+      - master-db
+      - slave-db
+
+  master-db:
+    image: bitnami/postgresql:latest
+    container_name: master-db-nextmedis
+    environment:
+      POSTGRESQL_REPLICATION_MODE: master
+      POSTGRESQL_USERNAME: ${DB_USERNAME}
+      POSTGRESQL_PASSWORD: ${DB_PASSWORD}
+      POSTGRESQL_DATABASE: ${DB_DATABASE}
+
+      POSTGRESQL_REPLICATION_USER: ${DB_REPL_USERNAME}
+      POSTGRESQL_REPLICATION_PASSWORD: ${DB_REPL_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_master:/bitnami/postgresql
+      - ./pg_master:/bitnami/postgresql
+    networks:
+      - nextmedis
+    restart: always
+
+  slave-db:
+    image: bitnami/postgresql:latest
+    container_name: slave-db-nextmedis
+    depends_on:
+      - master-db
+    environment:
+      POSTGRESQL_REPLICATION_MODE: slave
+      POSTGRESQL_MASTER_HOST: master-db-nextmedis
+      POSTGRESQL_USERNAME: ${DB_USERNAME}
+      POSTGRESQL_PASSWORD: ${DB_PASSWORD}
+      POSTGRESQL_DATABASE: ${DB_DATABASE}
+
+      POSTGRESQL_REPLICATION_USER: ${DB_REPL_USERNAME}
+      POSTGRESQL_REPLICATION_PASSWORD: ${DB_REPL_PASSWORD}
+    ports:
+      - "5431:5432"
+    volumes:
+      - pgdata_slave:/bitnami/postgresql
+      - ./pg_slave:/bitnami/postgresql
+    networks:
+      - nextmedis
+    restart: always
+  redis:
+    image: "redis:alpine3.22"
+    container_name: redis-nextmedis
+    ports:
+      - "6379:6379"
+    networks:
+      - nextmedis
+    restart: always
+
+volumes:
+  pgdata_slave: {}
+  pgdata_master: {}
+
+networks:
+  nextmedis:
+    driver: bridge

@@ -1,0 +1,122 @@
+#### CREATE USER
+POST http://127.0.0.1:3000/api/v1/auth/register HTTP/1.1
+Accept: application/application/json
+Content-Type: application/json
+
+{
+    "firstName": "eifei",
+    "lastName": "Rich",
+    "email": "eifei@gmail.com",
+    "password": "secreet123",
+    "role": "user"
+}
+
+#### GET USER BY UUID
+GET http://127.0.0.1:3000/api/v1/users/f3793284-f211-4571-81d0-0517e40c3cde HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+#### UPDATE USER
+PUT http://127.0.0.1:3000/api/v1/users/f3793284-f211-4571-81d0-0517e40c3cde HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "firstName": "Fael",
+    "lastName": "Rich",
+    "email": "refael@gmail.com",
+    "password": "secreet123",
+    "role": "user"
+}
+
+
+#### GET ALL USERS
+GET http://127.0.0.1:3000/api/v1/users?page=1&page_size=20 HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyOTg1MzEwMy04ZjE1LTRiMmYtYjBhNS0wNDNjZWRiMGYwZTUiLCJlbWFpbCI6ImVpZmVpQGdtYWlsLmNvbSIsImlhdCI6MTc2NDMxNjM3MiwiZXhwIjoxNzY0MzI2MzcyfQ.5DF1JQPbWoAvfUBl3Yrutvc-U4cUkauge1L7yBGPNf0
+
+
+#### LOGIN RESOURCE
+POST http://127.0.0.1:3000/api/v1/auth HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "eifei@gmail.com",
+    "password": "secreet123"
+}
+
+#### REFRESH TOKEN RESOURCE
+POST http://127.0.0.1:3000/api/v1/auth/refresh HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "refreshToken": "019ac96d-7a01-7d72-952e-cce61e36ed9f.d7f9d61f7a38199c3af4206cb84366657a3d4f8509e158fbcf95a4585c9046f8"
+}
+
+
+
+
+
+######################################
+
+#### REGISTER
+POST http://127.0.0.1:3000/api/register HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "client_id": "580435874387594387593759743hnbx",
+    "name": "Leuro",
+    "api_key": "4324828340c34248kjsfdg483434",
+    "email": "leuro@gmail.com"
+}
+
+# {
+#     "client_id": "498302r230krs2s291031k3ka138mccn191837z1",
+#     "name": "Abdillah Kim",
+#     "api_key": "342832sm9c2c9nccn2cz3920480273442mal93ya0",
+#     "email": "allianoanonymous@gmail.com"
+# }
+
+#### GENERATE TOKEN FOR CLIENT
+POST http://127.0.0.1:3000/api/auth/token HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "api_key": "4324828340c34248kjsfdg483434"
+}
+
+#### REFRESH TOKEN FOR CLIENT
+POST http://127.0.0.1:3000/api/auth/refresh HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "refresh_token": "019acf17-a97b-76e8-83bc-7ca1546df5c5.adbb7bf5025a8001f306c0951c533df3f67784fc7c53f4ecf47d4367dd55f9d4"
+}
+
+### LOG RESOURCE
+POST http://127.0.0.1:3000/api/log HTTP/1.1
+Content-Type: application/json
+Accept: application/json
+X-API-KEY: 4324828340c34248kjsfdg483434
+
+{
+    "ip": "10.8.0.43",
+    "endpoin": "/api/product",
+    "timestamp": "2025-11-29T13:33:58.256Z"
+}
+
+#### GET DAILY USAGE (7 DAYS)
+GET http://127.0.0.1:3000/api/daily HTTP/1.1
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTU4Y2Q5Yy03OWY2LTRjZGUtYjE1My1jZDkyYjE4MWU0ZGIiLCJlbWFpbCI6ImFsbGlhbm9hbm9ueW1vdXNAZ21haWwuY29tIiwiaWF0IjoxNzY0NDU4OTUxLCJleHAiOjE3NjQ0Njg5NTF9.w-Ss0C6_xACQIia-zW6fRFeh9TD4W5QTXBbz_G7w4Wo
+
+#### GET TOP USAGE
+GET http://127.0.0.1:3000/api/top HTTP/1.1
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZTU4Y2Q5Yy03OWY2LTRjZGUtYjE1My1jZDkyYjE4MWU0ZGIiLCJlbWFpbCI6ImFsbGlhbm9hbm9ueW1vdXNAZ21haWwuY29tIiwiaWF0IjoxNzY0NDU4OTUxLCJleHAiOjE3NjQ0Njg5NTF9.w-Ss0C6_xACQIia-zW6fRFeh9TD4W5QTXBbz_G7w4Wo
